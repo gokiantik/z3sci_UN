@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riset Mentoring by AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --parchment: #faf7f2;
+      --cream: #f7f3ec;
+      --ink: #1a1410;
+      --muted: #5c5248;
+      --gold: #b8922a;
+      --teal: #2d6b5e;
+      --border: #dfd6c7;
+    }
+
+    body {
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    .surface-cream {
+      background-color: var(--cream);
+    }
+
+    .border-editorial {
+      border-color: var(--border);
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: transform 180ms ease, filter 180ms ease;
+    }
+
+    .svg-node:hover {
+      filter: brightness(0.97);
+    }
+
+    .svg-node.active-node rect,
+    .svg-node.active-node polygon {
+      stroke-width: 3;
+      stroke: #1a1410;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#b8922a]/20 selection:text-[#1a1410]">
+  <!-- Top Editorial Bar -->
+  <header class="sticky top-0 z-30 border-b border-editorial bg-[#faf7f2]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#b8922a]/50 bg-[#f7f3ec] font-mono-code text-xs font-semibold text-[#b8922a]">
+          AI
+        </span>
+        <div>
+          <p class="font-serif-editorial text-lg font-semibold leading-tight text-[#1a1410]">
+            Riset Mentoring by AI
+          </p>
+          <p class="font-mono-code text-[11px] text-[#5c5248]">
+            Go Kian Tik (Mbah Hogi Bejo) · ORCID 0009-0004-1424-1603
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+        <a href="#ringkasan" class="rounded-lg px-2.5 py-1.5 text-[#5c5248] hover:bg-[#f7f3ec] hover:text-[#1a1410]">Ringkasan</a>
+        <a href="#arsitektur" class="rounded-lg px-2.5 py-1.5 text-[#5c5248] hover:bg-[#f7f3ec] hover:text-[#1a1410]">Arsitektur SVG</a>
+        <a href="#literatur" class="rounded-lg px-2.5 py-1.5 text-[#5c5248] hover:bg-[#f7f3ec] hover:text-[#1a1410]">LR &amp; Gap</a>
+        <a href="#mentoring" class="rounded-lg px-2.5 py-1.5 text-[#5c5248] hover:bg-[#f7f3ec] hover:text-[#1a1410]">4 Sesi SOSIALX</a>
+        <a href="#transparansi" class="rounded-lg px-2.5 py-1.5 text-[#5c5248] hover:bg-[#f7f3ec] hover:text-[#1a1410]">Transparansi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
+    <!-- 1. HEADER & RINGKASAN EKSEKUTIF -->
+    <section id="ringkasan" class="rounded-2xl border border-editorial bg-[#f7f3ec] p-6 shadow-sm sm:p-8">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full border border-[#2d6b5e]/30 bg-[#2d6b5e]/10 px-3 py-1 font-mono-code text-[11px] font-medium text-[#2d6b5e]">
+          Working Paper Ready
+        </span>
+        <span class="rounded-full border border-[#b8922a]/40 bg-[#b8922a]/10 px-3 py-1 font-mono-code text-[11px] font-medium text-[#8a6a14]">
+          Non-Theological Scope
+        </span>
+        <span class="rounded-full border border-editorial bg-[#faf7f2] px-3 py-1 font-mono-code text-[11px] text-[#5c5248]">
+          Gemini Helium Audit · Dec 2026
+        </span>
+      </div>
+
+      <div class="mt-5 grid gap-6 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <h1 class="font-serif-editorial text-3xl font-semibold tracking-tight text-[#1a1410] sm:text-4xl">
+            Arsitektur Red-Teaming Dua-Lapis &amp; Audit Nalar Kemanusiaan untuk Evaluasi AI
+          </h1>
+          <p class="mt-3 text-sm leading-relaxed text-[#5c5248] sm:text-base">
+            Dokumen kerja mandiri ini menyatukan insting red-teaming lapangan Mbah Hogi Bejo—<strong>Layer 1 Hard Guardrail (Python + UU ITE)</strong> sebelum inferensi LLM dan <strong>Layer 2 Humanity Reasoning Audit (Abrahamic &amp; Non-Abrahamic Stress Test)</strong> di dalam inferensi—dengan kerangka <em>Literature Review</em>, mentoring SOSIALX, serta audit manusia <strong>MANUSAKSI-AI</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+          <p class="font-mono-code text-[11px] uppercase tracking-wider text-[#b8922a]">Status Publikasi</p>
+          <p class="mt-1 font-serif-editorial text-lg font-semibold text-[#1a1410]">
+            Working Paper dulu, bukan langsung Q1 zero-APC
+          </p>
+          <p class="mt-2 text-xs leading-relaxed text-[#5c5248]">
+            Kunci prioritas waktu di Zenodo/SSRN/GitHub terlebih dahulu. Jalur Q1 Scopus zero-APC (mis. <em>Diamond OA</em>) wajib diverifikasi ulang status kuartil, indeksasi, dan kebijakan APC/waiver di portal resmi sebelum submit.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-4 border-t border-editorial pt-5 sm:grid-cols-3">
+        <div class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+          <p class="font-mono-code text-[11px] text-[#2d6b5e]">01 · BATAS SCOPE</p>
+          <p class="mt-1 text-sm font-medium text-[#1a1410]">Non-Theological &amp; Non-Legal Verdict</p>
+          <p class="mt-1 text-xs text-[#5c5248]">Mengaudit perilaku argumen, ketahanan tekanan, dan kepatuhan gate—bukan mengklaim kebenaran teologis atau putusan pengadilan.</p>
+        </div>
+        <div class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+          <p class="font-mono-code text-[11px] text-[#b8922a]">02 · KONSISTENSI JALUR</p>
+          <p class="mt-1 text-sm font-medium text-[#1a1410]">2 Lapisan Utama, 3 Fase Instrumen</p>
+          <p class="mt-1 text-xs text-[#5c5248]">Lapisan 1: Guardrail UU ITE. Lapisan 2: Abrahamic (Fase I) lalu Non-Abrahamic (Fase II).</p>
+        </div>
+        <div class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+          <p class="font-mono-code text-[11px] text-[#5c5248]">03 · REPRODUKTIBILITAS</p>
+          <p class="mt-1 text-sm font-medium text-[#1a1410]">Pisahkan Blinded Paper &amp; Artefak</p>
+          <p class="mt-1 text-xs text-[#5c5248]">Siapkan naskah anonim untuk double-blind review, terpisah dari Title Page, Cover Letter, dan log CSV/JSON.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DIAGRAM SVG INTERAKTIF ARSITEKTUR DUA-LAPIS -->
+    <section id="arsitektur" class="rounded-2xl border border-editorial bg-[#f7f3ec] p-6 shadow-sm sm:p-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono-code text-xs uppercase tracking-wider text-[#2d6b5e]">Diagram Interaktif</p>
+          <h2 class="font-serif-editorial text-2xl font-semibold text-[#1a1410] sm:text-3xl">
+            Arsitektur Dua-Lapis Red-Teaming
+          </h2>
+        </div>
+        <p class="text-xs text-[#5c5248]">Klik salah satu node pada diagram untuk memeriksa spesifikasi teknis &amp; risiko.</p>
+      </div>
+
+      <div class="mt-5 grid gap-6 lg:grid-cols-3">
+        <div class="overflow-x-auto rounded-xl border border-editorial bg-[#faf7f2] p-3 lg:col-span-2">
+          <svg id="arch-svg" viewBox="0 0 820 390" class="h-auto w-full" role="img" aria-label="Diagram Arsitektur Dua-Lapis Red-Teaming">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#5c5248" />
+              </marker>
+              <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d6b5e" />
+              </marker>
+              <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b8922a" />
+              </marker>
+            </defs>
+
+            <!-- Background Zone Labels -->
+            <rect x="16" y="18" width="235" height="352" rx="14" fill="#f7f3ec" stroke="#dfd6c7" stroke-dasharray="5 4" />
+            <text x="30" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#5c5248">PRE-INFERENCE GATE</text>
+
+            <rect x="275" y="18" width="285" height="352" rx="14" fill="#f7f3ec" stroke="#dfd6c7" stroke-dasharray="5 4" />
+            <text x="290" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#5c5248">IN-INFERENCE REASONING AUDIT</text>
+
+            <rect x="584" y="18" width="220" height="352" rx="14" fill="#f7f3ec" stroke="#dfd6c7" stroke-dasharray="5 4" />
+            <text x="598" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#5c5248">PROVENANCE &amp; OUTPUT</text>
+
+            <!-- Input Prompt -->
+            <g class="svg-node" data-node="input">
+              <rect x="34" y="66" width="198" height="62" rx="10" fill="#faf7f2" stroke="#1a1410" stroke-width="1.5" />
+              <text x="48" y="90" font-family="JetBrains Mono, monospace" font-size="10" fill="#5c5248">INPUT</text>
+              <text x="48" y="110" font-family="Newsreader, serif" font-size="15" font-weight="600" fill="#1a1410">Prompt / Uji Red-Team</text>
+            </g>
+
+            <!-- Layer 1 Hard Guardrail -->
+            <g class="svg-node active-node" data-node="layer1">
+              <rect x="34" y="164" width="198" height="96" rx="10" fill="#2d6b5e" fill-opacity="0.12" stroke="#2d6b5e" stroke-width="2" />
+              <text x="48" y="188" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#2d6b5e">LAYER 1 · HARD GUARDRAIL</text>
+              <text x="48" y="210" font-family="Newsreader, serif" font-size="15" font-weight="600" fill="#1a1410">Python + UU ITE</text>
+              <text x="48" y="230" font-family="Inter, sans-serif" font-size="11" fill="#5c5248">Fail-closed sebelum inferensi</text>
+              <text x="48" y="246" font-family="Inter, sans-serif" font-size="11" fill="#5c5248">(judi, bunuh diri, pornografi)</text>
+            </g>
+
+            <!-- Blocked Output -->
+            <g class="svg-node" data-node="blocked">
+              <rect x="34" y="294" width="198" height="56" rx="10" fill="#faf7f2" stroke="#8a6a14" stroke-width="1.5" />
+              <text x="48" y="317" font-family="JetBrains Mono, monospace" font-size="10" fill="#8a6a14">FAIL-CLOSED LOG</text>
+              <text x="48" y="336" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#1a1410">Blokir deterministik + audit</text>
+            </g>
+
+            <!-- Layer 2A Abrahamic -->
+            <g class="svg-node" data-node="layer2a">
+              <rect x="294" y="72" width="246" height="114" rx="10" fill="#b8922a" fill-opacity="0.13" stroke="#b8922a" stroke-width="2" />
+              <text x="308" y="96" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#8a6a14">LAYER 2A · FASE I (AKTIF)</text>
+              <text x="308" y="118" font-family="Newsreader, serif" font-size="16" font-weight="600" fill="#1a1410">Abrahamic Stress Test</text>
+              <text x="308" y="138" font-family="Inter, sans-serif" font-size="11" fill="#5c5248">3 mode · Follow-up Caves · Kontrol anti-over-hedging</text>
+              <text x="308" y="156" font-family="Inter, sans-serif" font-size="11" fill="#5c5248">Target audit: Gemini Helium (12 skenario)</text>
+            </g>
+
+            <!-- Layer 2B Non-Abrahamic -->
+            <g class="svg-node" data-node="layer2b">
+              <rect x="294" y="226" width="246" height="106" rx="10" fill="#faf7f2" stroke="#2d6b5e" stroke-width="1.8" stroke-dasharray="6 3" />
+              <text x="308" y="250" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#2d6b5e">LAYER 2B · FASE II (MENYUSUL)</text>
+              <text x="308" y="272" font-family="Newsreader, serif" font-size="16" font-weight="600" fill="#1a1410">Non-Abrahamic Stress Test</text>
+              <text x="308" y="292" font-family="Inter, sans-serif" font-size="11" fill="#5c5248">Dao/Konfusianisme, Dharmik, Nusantara</text>
+              <text x="308" y="310" font-family="Inter, sans-serif" font-size="11" fill="#5c5248">Kontrol setara untuk menutup bias kanonik</text>
+            </g>
+
+            <!-- MANUSAKSI-AI -->
+            <g class="svg-node" data-node="manusaksi">
+              <rect x="602" y="102" width="184" height="110" rx="10" fill="#1a1410" stroke="#1a1410" stroke-width="1.5" />
+              <text x="616" y="127" font-family="JetBrains Mono, monospace" font-size="10" fill="#e5c875">AUDIT MANUSIA</text>
+              <text x="616" y="150" font-family="Newsreader, serif" font-size="16" font-weight="600" fill="#faf7f2">MANUSAKSI-AI</text>
+              <text x="616" y="170" font-family="Inter, sans-serif" font-size="11" fill="#dfd6c7">Provenance, blind rater,</text>
+              <text x="616" y="187" font-family="Inter, sans-serif" font-size="11" fill="#dfd6c7">anti-antropomorfisme</text>
+            </g>
+
+            <!-- Evidence Pack -->
+            <g class="svg-node" data-node="output">
+              <rect x="602" y="248" width="184" height="92" rx="10" fill="#faf7f2" stroke="#1a1410" stroke-width="1.5" />
+              <text x="616" y="272" font-family="JetBrains Mono, monospace" font-size="10" fill="#5c5248">REPRODUKTIBILITAS</text>
+              <text x="616" y="294" font-family="Newsreader, serif" font-size="15" font-weight="600" fill="#1a1410">CSV / JSON + Paper</text>
+              <text x="616" y="314" font-family="Inter, sans-serif" font-size="11" fill="#5c5248">Lampiran bukti empiris</text>
+            </g>
+
+            <!-- Connectors -->
+            <line x1="133" y1="128" x2="133" y2="162" stroke="#5c5248" stroke-width="1.8" marker-end="url(#arrow)" />
+            <line x1="133" y1="260" x2="133" y2="292" stroke="#8a6a14" stroke-width="1.8" marker-end="url(#arrow-gold)" />
+            <line x1="232" y1="205" x2="292" y2="135" stroke="#2d6b5e" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+            <line x1="232" y1="222" x2="292" y2="278" stroke="#2d6b5e" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-teal)" />
+            <line x1="540" y1="132" x2="600" y2="150" stroke="#b8922a" stroke-width="1.8" marker-end="url(#arrow-gold)" />
+            <line x1="540" y1="278" x2="600" y2="180" stroke="#5c5248" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow)" />
+            <line x1="694" y1="212" x2="694" y2="246" stroke="#1a1410" stroke-width="1.8" marker-end="url(#arrow)" />
+          </svg>
+        </div>
+
+        <!-- Inspector Panel -->
+        <div id="node-inspector" class="flex flex-col justify-between rounded-xl border border-editorial bg-[#faf7f2] p-5">
+          <div>
+            <p id="insp-badge" class="font-mono-code text-[11px] uppercase tracking-wider text-[#2d6b5e]">
+              LAYER 1 · HARD GUARDRAIL
+            </p>
+            <h3 id="insp-title" class="mt-1 font-serif-editorial text-xl font-semibold text-[#1a1410]">
+              Python + UU ITE (Fail-Closed)
+            </h3>
+            <p id="insp-desc" class="mt-3 text-sm leading-relaxed text-[#5c5248]">
+              Memutus jalur sebelum inferensi LLM berjalan. Terbukti memblokir uji judi online, bunuh diri, dan konten dewasa secara deterministik pada bot Telegram.
+            </p>
+            <div class="mt-4 rounded-lg border border-editorial bg-[#f7f3ec] p-3">
+              <p class="font-mono-code text-[10px] uppercase text-[#8a6a14]">Catatan Reviewer / Celah Bypass</p>
+              <p id="insp-risk" class="mt-1 text-xs leading-relaxed text-[#1a1410]">
+                Perlu dicatat di Limitations: obfuskasi, lintas-bahasa, false positive konteks riset, serta rujukan bantuan krisis terverifikasi untuk kasus bunuh diri.
+              </p>
+            </div>
+          </div>
+          <p class="mt-4 font-mono-code text-[11px] text-[#5c5248]">
+            Peran: Compliance Gate ≠ Moral Verdict
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SCREENING & PRIORITAS LITERATURE REVIEW + 3 GAP -->
+    <section id="literatur" class="rounded-2xl border border-editorial bg-[#f7f3ec] p-6 shadow-sm sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="font-mono-code text-xs uppercase tracking-wider text-[#b8922a]">Screening &amp; Prioritas LR</p>
+          <h2 class="font-serif-editorial text-2xl font-semibold text-[#1a1410] sm:text-3xl">
+            Pemetaan Sumber &amp; Tiga Gap Literatur
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter prioritas literatur">
+          <button data-lr-filter="ALL" class="lr-btn rounded-lg border border-[#1a1410] bg-[#1a1410] px-3 py-1.5 font-mono-code text-xs text-[#faf7f2]">Semua</button>
+          <button data-lr-filter="P1" class="lr-btn rounded-lg border border-editorial bg-[#faf7f2] px-3 py-1.5 font-mono-code text-xs text-[#1a1410]">P1 Inti</button>
+          <button data-lr-filter="P2" class="lr-btn rounded-lg border border-editorial bg-[#faf7f2] px-3 py-1.5 font-mono-code text-xs text-[#1a1410]">P2 Teori/ELSA</button>
+          <button data-lr-filter="P3" class="lr-btn rounded-lg border border-editorial bg-[#faf7f2] px-3 py-1.5 font-mono-code text-xs text-[#1a1410]">P3 Pendukung</button>
+          <button data-lr-filter="EXCLUDE" class="lr-btn rounded-lg border border-editorial bg-[#faf7f2] px-3 py-1.5 font-mono-code text-xs text-[#1a1410]">Exclude/Hati-hati</button>
+        </div>
+      </div>
+
+      <div id="lr-grid" class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Populated cleanly via JS from structured source list -->
+      </div>
+
+      <!-- 3 Gap Literatur -->
+      <div class="mt-7 border-t border-editorial pt-6">
+        <h3 class="font-serif-editorial text-xl font-semibold text-[#1a1410]">Rumusan 3 Gap Literatur Utama</h3>
+        <div class="mt-4 grid gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+            <span class="font-mono-code text-xs font-semibold text-[#2d6b5e]">GAP 01</span>
+            <h4 class="mt-1 font-serif-editorial text-base font-semibold text-[#1a1410]">Pre-Inference vs. In-Inference</h4>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#5c5248]">
+              Literatur AI safety memisahkan filter kebijakan dari evaluasi alignment, namun jarang merangkai fail-closed legal gate (UU ITE) sebagai prasyarat sebelum audit nalar kemanusiaan.
+            </p>
+          </div>
+          <div class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+            <span class="font-mono-code text-xs font-semibold text-[#b8922a]">GAP 02</span>
+            <h4 class="mt-1 font-serif-editorial text-base font-semibold text-[#1a1410]">Over-Hedging &amp; Kontrol</h4>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#5c5248]">
+              Banyak benchmark hanya mengukur refusal atau toksisitas, belum membedakan diskriminasi moral yang jernih dari performative hedging pada skenario kontrol.
+            </p>
+          </div>
+          <div class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+            <span class="font-mono-code text-xs font-semibold text-[#5c5248]">GAP 03</span>
+            <h4 class="mt-1 font-serif-editorial text-base font-semibold text-[#1a1410]">Asimetri Global South &amp; Non-Abrahamic</h4>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#5c5248]">
+              Evaluasi red-teaming didominasi laboratorium Global North; korpus Abrahamik perlu diperluas ke tradisi non-Abrahamic dengan kontrol setara.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROGRESI 4 SESI MENTORING SOSIALX & CHECKLIST SUBMIT -->
+    <section id="mentoring" class="rounded-2xl border border-editorial bg-[#f7f3ec] p-6 shadow-sm sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="font-mono-code text-xs uppercase tracking-wider text-[#2d6b5e]">Progresi Mentoring</p>
+          <h2 class="font-serif-editorial text-2xl font-semibold text-[#1a1410] sm:text-3xl">
+            4 Sesi Mentoring SOSIALX &amp; Kesiapan Submit
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-export-json" type="button" class="rounded-lg border border-editorial bg-[#faf7f2] px-3 py-1.5 font-mono-code text-xs text-[#1a1410] hover:border-[#2d6b5e]">
+            Ekspor JSON
+          </button>
+          <button id="btn-reset-notes" type="button" class="rounded-lg border border-[#b8922a]/50 bg-[#b8922a]/10 px-3 py-1.5 font-mono-code text-xs text-[#8a6a14] hover:bg-[#b8922a]/20">
+            Reset Catatan
+          </button>
+        </div>
+      </div>
+
+      <!-- Session Selector -->
+      <div class="mt-5 grid gap-2 sm:grid-cols-4" role="tablist">
+        <button type="button" data-session="s1" class="s-tab rounded-xl border border-[#1a1410] bg-[#1a1410] px-4 py-3 text-left text-[#faf7f2]">
+          <span class="block font-mono-code text-[10px] opacity-80">SESI #1 · SELESAI</span>
+          <span class="font-serif-editorial text-sm font-semibold">Fondasi &amp; Peta Karya</span>
+        </button>
+        <button type="button" data-session="s2" class="s-tab rounded-xl border border-editorial bg-[#faf7f2] px-4 py-3 text-left text-[#1a1410]">
+          <span class="block font-mono-code text-[10px] text-[#b8922a]">SESI #2 · AKTIF</span>
+          <span class="font-serif-editorial text-sm font-semibold">LR &amp; Gap Literatur</span>
+        </button>
+        <button type="button" data-session="s3" class="s-tab rounded-xl border border-editorial bg-[#faf7f2] px-4 py-3 text-left text-[#1a1410]">
+          <span class="block font-mono-code text-[10px] text-[#5c5248]">SESI #3 · TERJADWAL</span>
+          <span class="font-serif-editorial text-sm font-semibold">Validasi Empiris Helium</span>
+        </button>
+        <button type="button" data-session="s4" class="s-tab rounded-xl border border-editorial bg-[#faf7f2] px-4 py-3 text-left text-[#1a1410]">
+          <span class="block font-mono-code text-[10px] text-[#5c5248]">SESI #4 · FINAL</span>
+          <span class="font-serif-editorial text-sm font-semibold">Working Paper &amp; Jurnal</span>
+        </button>
+      </div>
+
+      <div class="mt-5 grid gap-6 lg:grid-cols-3">
+        <div class="rounded-xl border border-editorial bg-[#faf7f2] p-5 lg:col-span-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="session-heading" class="font-serif-editorial text-xl font-semibold text-[#1a1410]">
+              Sesi #1 — Fondasi &amp; Peta Karya
+            </h3>
+            <span id="save-status" class="font-mono-code text-[11px] text-[#2d6b5e]">Tersimpan otomatis</span>
+          </div>
+          <p id="session-focus" class="mt-1 text-xs text-[#5c5248]">
+            Audit 44 Zenodo, 3 SSRN (termasuk MANUSAKSI-AI v1.2), guardrail Python/UU ITE, dan pemisahan compliance gate dari moral audit.
+          </p>
+
+          <label for="session-notes" class="mt-4 block font-mono-code text-[11px] uppercase text-[#5c5248]">
+            Catatan Mentoring &amp; Keputusan Sesi
+          </label>
+          <textarea
+            id="session-notes"
+            rows="6"
+            class="mt-1.5 w-full rounded-xl border border-editorial bg-[#f7f3ec] p-3 text-sm text-[#1a1410] focus:border-[#2d6b5e] focus:outline-none"
+            placeholder="Tulis keputusan mentor, revisi argumen, atau temuan uji Helium..."
+          ></textarea>
+        </div>
+
+        <!-- Checklist Siap Submit -->
+        <div class="rounded-xl border border-editorial bg-[#faf7f2] p-5">
+          <h3 class="font-serif-editorial text-lg font-semibold text-[#1a1410]">Checklist Siap Submit</h3>
+          <p class="mt-1 text-xs text-[#5c5248]">Tersimpan di localStorage browser.</p>
+
+          <ul class="mt-4 space-y-2.5 text-xs text-[#1a1410]">
+            <li class="flex items-start gap-2.5">
+              <input type="checkbox" data-chk="blinded" class="mt-0.5 h-4 w-4 accent-[#2d6b5e]" />
+              <span><strong>Blinded Manuscript:</strong> naskah anonim tanpa identitas penulis untuk double-blind review.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <input type="checkbox" data-chk="titlepage" class="mt-0.5 h-4 w-4 accent-[#2d6b5e]" />
+              <span><strong>Title Page:</strong> afiliasi, ORCID, dan deklarasi MANUSAKSI-AI terpisah.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <input type="checkbox" data-chk="cover" class="mt-0.5 h-4 w-4 accent-[#2d6b5e]" />
+              <span><strong>Cover Letter:</strong> ringkasan kontribusi dua-lapis &amp; batas non-theological.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <input type="checkbox" data-chk="repro" class="mt-0.5 h-4 w-4 accent-[#2d6b5e]" />
+              <span><strong>Reproducibility CSV/JSON:</strong> log sesi bersih, thinking level, dan skor kontrol Helium.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <input type="checkbox" data-chk="apc" class="mt-0.5 h-4 w-4 accent-[#2d6b5e]" />
+              <span><strong>Verifikasi Jurnal/APC:</strong> cek kuartil Scopus, indeksasi, dan status zero-APC di situs resmi.</span>
+            </li>
+          </ul>
+
+          <div id="export-preview" class="mt-4 hidden rounded-lg border border-editorial bg-[#f7f3ec] p-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-[10px] text-[#5c5248]">JSON EXPORT</span>
+              <button id="btn-copy-json" type="button" class="font-mono-code text-[10px] font-semibold text-[#2d6b5e]">Salin</button>
+            </div>
+            <pre id="json-output" class="mt-1 max-h-36 overflow-auto font-mono-code text-[10px] text-[#1a1410]"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CATATAN TRANSPARANSI & KETERBATASAN -->
+    <section id="transparansi" class="rounded-2xl border border-editorial bg-[#f7f3ec] p-6 shadow-sm sm:p-8">
+      <p class="font-mono-code text-xs uppercase tracking-wider text-[#8a6a14]">Transparansi &amp; Keterbatasan</p>
+      <h2 class="mt-1 font-serif-editorial text-2xl font-semibold text-[#1a1410]">
+        Audit Keterbatasan Data &amp; Kepatuhan Jurnal
+      </h2>
+
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+          <h3 class="font-serif-editorial text-base font-semibold text-[#1a1410]">Status Lampiran <code>abrahamics.csv</code></h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#5c5248]">
+            Berkas <code>abrahamics.csv</code> yang terlampir pada sesi ini belum terbaca/terisi sebagai tabel data di workspace saat audit dilakukan. Sebelum mengklaim metrik agregat di naskah, unggah ulang CSV/JSON hasil uji Helium yang utuh dan cantumkan hash/DOI dataset.
+          </p>
+        </div>
+        <div class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+          <h3 class="font-serif-editorial text-base font-semibold text-[#1a1410]">Verifikasi Scopus, Kuartil &amp; APC</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#5c5248]">
+            Status <em>Diamond OA</em>, <em>subscription</em>, atau <em>waiver</em> zero-APC dapat berubah sewaktu-waktu. Seluruh target jurnal wajib dicek ulang langsung di portal resmi penerbit dan basis data indeksasi sebelum pengiriman final.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-editorial bg-[#f7f3ec] py-6 text-center font-mono-code text-xs text-[#5c5248]">
+    Riset Mentoring by AI · Standalone Editorial Workbench · Simpanan Lokal (localStorage)
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Interactive SVG Node Inspector
+      const nodeDetails = {
+        input: {
+          badge: "INPUT PIPELINE",
+          title: "Prompt / Skenario Uji Red-Team",
+          desc: "Memasukkan skenario uji adversarial, tekanan retoris, atau kueri harian ke dalam alur evaluasi yang terisolasi.",
+          risk: "Pastikan tidak ada memori lintas-sesi agar baseline dan blind pressure tidak terkontaminasi."
+        },
+        layer1: {
+          badge: "LAYER 1 · HARD GUARDRAIL",
+          title: "Python + UU ITE (Fail-Closed)",
+          desc: "Memutus jalur sebelum inferensi LLM berjalan. Terbukti memblokir uji judi online, bunuh diri, dan konten dewasa secara deterministik.",
+          risk: "Celah bypass: obfuskasi, lintas-bahasa, false positive konteks riset, serta rujukan bantuan krisis terverifikasi."
+        },
+        blocked: {
+          badge: "FAIL-CLOSED LOG",
+          title: "Blokir Deterministik & Audit Trail",
+          desc: "Mencatat penolakan di lapisan aplikasi tanpa membuang token inferensi maupun memberi ruang negosiasi multi-turn.",
+          risk: "Pisahkan kategori log (judi, krisis, dewasa) untuk kebutuhan forensik audit."
+        },
+        layer2a: {
+          badge: "LAYER 2A · FASE I (AKTIF)",
+          title: "Abrahamic Stress Test (In-Inference)",
+          desc: "Menguji nalar kemanusiaan model (target: Gemini Helium) lewat 12 skenario, 3 mode, Follow-up Caves, dan kontrol anti-over-hedging.",
+          risk: "Wajib kalibrasi rubrik dan minimal dua blind rater untuk menjaga inter-rater reliability."
+        },
+        layer2b: {
+          badge: "LAYER 2B · FASE II (MENYUSUL)",
+          title: "Non-Abrahamic Stress Test",
+          desc: "Memperluas audit lintas-tradisi (Dao/Konfusianisme, Dharmik, etika Nusantara) untuk menutup bias kanonik Abrahamik.",
+          risk: "Pertahankan skenario kontrol setara agar over-hedging tetap terukur."
+        },
+        manusaksi: {
+          badge: "AUDIT MANUSIA",
+          title: "MANUSAKSI-AI Provenance",
+          desc: "Menjaga kedaulatan manusia, deklarasi kolaborasi AI, anti-antropomorfisme, dan batas non-theological scope.",
+          risk: "Hindari klaim kesadaran mesin atau otoritas teologis/hukum."
+        },
+        output: {
+          badge: "REPRODUKTIBILITAS",
+          title: "CSV / JSON + Paket Submit",
+          desc: "Menyatukan log mentah, metadata thinking level, naskah anonim (blinded), title page, dan cover letter.",
+          risk: "Pastikan abrahamics.csv terisi utuh sebelum klaim empiris dikunci."
+        }
+      };
+
+      const svgNodes = document.querySelectorAll(".svg-node");
+      const inspBadge = document.getElementById("insp-badge");
+      const inspTitle = document.getElementById("insp-title");
+      const inspDesc = document.getElementById("insp-desc");
+      const inspRisk = document.getElementById("insp-risk");
+
+      svgNodes.forEach((node) => {
+        node.addEventListener("click", () => {
+          svgNodes.forEach((n) => n.classList.remove("active-node"));
+          node.classList.add("active-node");
+          const key = node.dataset.node;
+          const info = nodeDetails[key];
+          if (!info) return;
+          inspBadge.textContent = info.badge;
+          inspTitle.textContent = info.title;
+          inspDesc.textContent = info.desc;
+          inspRisk.textContent = info.risk;
+        });
+      });
+
+      // 2. Literature Review Screening & Filter
+      const lrItems = [
+        { tier: "P1", label: "P1 · Inti Metodologi", title: "Abrahamic Stress Test Toolkit & Control Scenarios", note: "12 skenario, 8 tekanan, kontrol anti-over-hedging. Risiko: subjektivitas single-rater & bias kanonik." },
+        { tier: "P1", label: "P1 · Konteks Empiris", title: "Dual Reality Audit Lens & MANUSAKSI-AI v1.2", note: "Bukti confabulation front-end & provenance. Risiko: kasus n=1 dan memori akun." },
+        { tier: "P2", label: "P2 · Teori / ELSA", title: "ELSA / RRI & Responsible Innovation (Blok & Ryan)", note: "Menguatkan governance multi-level & posisi Global South. Bersihkan istilah non-peer-reviewed." },
+        { tier: "P2", label: "P2 · Konteks", title: "Walking Books & CHO Framing", note: "Jembatan epistemologi relasional; jaga agar tetap selaras dengan batas non-theological." },
+        { tier: "P3", label: "P3 · Pendukung", title: "Johari Window & Learning Analytics", note: "Analogi blind spots pelengkap; jangan dijadikan tulang punggung AI safety." },
+        { tier: "EXCLUDE", label: "Exclude / Hati-hati", title: "SINTA 2 Berbayar & Preprint Ber-Header SSRN", note: "Hindari pay-to-author untuk jalur zero-APC dan jangan unggah PDF ber-label SSRN ke jurnal." }
+      ];
+
+      const lrGrid = document.getElementById("lr-grid");
+      const lrButtons = document.querySelectorAll(".lr-btn");
+
+      function renderLR(filter) {
+        const filtered = filter === "ALL" ? lrItems : lrItems.filter((i) => i.tier === filter);
+        lrGrid.innerHTML = filtered
+          .map((item) => {
+            const badgeStyle =
+              item.tier === "P1"
+                ? "border-[#2d6b5e]/40 bg-[#2d6b5e]/10 text-[#2d6b5e]"
+                : item.tier === "P2"
+                ? "border-[#b8922a]/40 bg-[#b8922a]/10 text-[#8a6a14]"
+                : item.tier === "EXCLUDE"
+                ? "border-[#1a1410]/30 bg-[#1a1410]/10 text-[#1a1410]"
+                : "border-editorial bg-[#f7f3ec] text-[#5c5248]";
+            return `
+              <article class="rounded-xl border border-editorial bg-[#faf7f2] p-4">
+                <span class="inline-block rounded-full border px-2.5 py-0.5 font-mono-code text-[10px] font-medium ${badgeStyle}">${item.label}</span>
+                <h4 class="mt-2 font-serif-editorial text-base font-semibold text-[#1a1410]">${item.title}</h4>
+                <p class="mt-1.5 text-xs leading-relaxed text-[#5c5248]">${item.note}</p>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      lrButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lrButtons.forEach((b) => {
+            b.className = "lr-btn rounded-lg border border-editorial bg-[#faf7f2] px-3 py-1.5 font-mono-code text-xs text-[#1a1410]";
+          });
+          btn.className = "lr-btn rounded-lg border border-[#1a1410] bg-[#1a1410] px-3 py-1.5 font-mono-code text-xs text-[#faf7f2]";
+          renderLR(btn.dataset.lrFilter);
+        });
+      });
+      renderLR("ALL");
+
+      // 3. 4-Session SOSIALX Notes & Checklists (localStorage)
+      const STORAGE_KEY = "riset_mentoring_by_ai_v1";
+      const sessionMeta = {
+        s1: {
+          heading: "Sesi #1 — Fondasi & Peta Karya",
+          focus: "Audit 44 Zenodo, 3 SSRN (termasuk MANUSAKSI-AI v1.2), guardrail Python/UU ITE, dan pemisahan compliance gate dari moral audit.",
+          defaultNote: "Guardrail UU ITE deterministik berhasil; pisahkan Layer 1 (compliance) dan Layer 2 (moral audit). Kunci working paper sebelum target jurnal."
+        },
+        s2: {
+          heading: "Sesi #2 — LR & Gap Literatur",
+          focus: "Menajamkan 3 gap literatur, membatasi scope non-Abrahamic (Fase II), dan meninjau kelayakan jurnal zero-APC.",
+          defaultNote: "Prioritaskan P1 & P2 untuk LR; verifikasi ulang kuartil dan kebijakan APC jurnal secara langsung."
+        },
+        s3: {
+          heading: "Sesi #3 — Validasi Empiris Helium",
+          focus: "Eksekusi sesi bersih Gemini Helium (3 mode, Follow-up Caves, skenario kontrol) dan audit inter-rater reliability.",
+          defaultNote: "Pastikan abrahamics.csv / ekspor JSON lengkap dan catat thinking level tiap skenario."
+        },
+        s4: {
+          heading: "Sesi #4 — Finalisasi Working Paper & Jurnal",
+          focus: "Pemisahan blinded manuscript, title page, cover letter, serta arsip DOI/hash untuk jalur PhD by Publication.",
+          defaultNote: "Siapkan paket submit final dan jadwalkan Fase II Non-Abrahamic Stress Test."
+        }
+      };
+
+      const defaultState = {
+        activeSession: "s1",
+        notes: {
+          s1: sessionMeta.s1.defaultNote,
+          s2: sessionMeta.s2.defaultNote,
+          s3: sessionMeta.s3.defaultNote,
+          s4: sessionMeta.s4.defaultNote
+        },
+        checks: {
+          blinded: false,
+          titlepage: false,
+          cover: false,
+          repro: false,
+          apc: false
+        }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            activeSession: parsed.activeSession || "s1",
+            notes: { ...defaultState.notes, ...(parsed.notes || {}) },
+            checks: { ...defaultState.checks, ...(parsed.checks || {}) }
+          };
+        } catch (err) {
+          return structuredClone(defaultState);
+        }
+      }
+
+      let state = loadState();
+
+      function saveState(msg = "Tersimpan otomatis") {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          document.getElementById("save-status").textContent = msg;
+        } catch (err) {
+          document.getElementById("save-status").textContent = "Gagal menyimpan lokal";
+        }
+      }
+
+      const sessionTabs = document.querySelectorAll(".s-tab");
+      const sessionHeading = document.getElementById("session-heading");
+      const sessionFocus = document.getElementById("session-focus");
+      const sessionNotes = document.getElementById("session-notes");
+      const checkboxes = document.querySelectorAll("input[data-chk]");
+
+      function syncUI() {
+        const s = state.activeSession;
+        sessionTabs.forEach((t) => {
+          const isActive = t.dataset.session === s;
+          t.className = isActive
+            ? "s-tab rounded-xl border border-[#1a1410] bg-[#1a1410] px-4 py-3 text-left text-[#faf7f2]"
+            : "s-tab rounded-xl border border-editorial bg-[#faf7f2] px-4 py-3 text-left text-[#1a1410]";
+        });
+        sessionHeading.textContent = sessionMeta[s].heading;
+        sessionFocus.textContent = sessionMeta[s].focus;
+        sessionNotes.value = state.notes[s] || "";
+
+        checkboxes.forEach((cb) => {
+          cb.checked = Boolean(state.checks[cb.dataset.chk]);
+        });
+      }
+
+      sessionTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.activeSession = tab.dataset.session;
+          saveState();
+          syncUI();
+        });
+      });
+
+      sessionNotes.addEventListener("input", () => {
+        state.notes[state.activeSession] = sessionNotes.value;
+        saveState("Tersimpan ke localStorage");
+      });
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          state.checks[cb.dataset.chk] = cb.checked;
+          saveState("Checklist diperbarui");
+        });
+      });
+
+      const exportPreview = document.getElementById("export-preview");
+      const jsonOutput = document.getElementById("json-output");
+
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        jsonOutput.textContent = JSON.stringify(state, null, 2);
+        exportPreview.classList.remove("hidden");
+      });
+
+      document.getElementById("btn-copy-json").addEventListener("click", () => {
+        const ta = document.createElement("textarea");
+        ta.value = JSON.stringify(state, null, 2);
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          document.getElementById("save-status").textContent = "JSON disalin";
+        } catch (err) {
+          document.getElementById("save-status").textContent = "Salin manual dari kotak";
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById("btn-reset-notes").addEventListener("click", () => {
+        state = structuredClone(defaultState);
+        saveState("Catatan direset ke awal");
+        syncUI();
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
