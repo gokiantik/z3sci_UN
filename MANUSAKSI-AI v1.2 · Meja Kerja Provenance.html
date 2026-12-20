@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MANUSAKSI-AI v1.2 · Meja Kerja Provenance</title>
+<meta name="claude:search" content="Meja kerja interaktif untuk mencatat peristiwa interaksi manusia dan AI sesuai kerangka MANUSAKSI-AI v1.2: jejak mentah dengan hash, pemisahan lapisan bukti E0 sampai E5, gerbang autentikasi manusia untuk penanda (it happened), entri Kamus Manusaksi-AI, dan ekspor JSON, CSV, atau teks. Mirip buku catatan provenance atau formulir audit.">
+<style>
+:root{--bg:#edf0ec;--card:#fbfcfa;--ink:#18262b;--mut:#5b6a6e;--line:#cfd8d3;--acc:#0f6b62;--acc-ink:#fff;--warn:#9a5b00;--bad:#a32a2a;--e0:#64748b;--e1:#0f766e;--e2:#4f46e5;--e3:#b45309;--e4:#9d2f7a;--e5:#7b8794;--OIK:#0f6b62;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1d;--card:#17252a;--ink:#e3ece8;--mut:#9fb0ac;--line:#2c3e43;--acc:#4fd1bf;--acc-ink:#0b1a1d;--warn:#fbbf24;--bad:#f87171;--e0:#94a3b8;--e1:#2dd4bf;--e2:#a5b4fc;--e3:#fbbf24;--e4:#f0abfc;--e5:#9aa7b3;--OIK:#4fd1bf;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a1d;--card:#17252a;--ink:#e3ece8;--mut:#9fb0ac;--line:#2c3e43;--acc:#4fd1bf;--acc-ink:#0b1a1d;--warn:#fbbf24;--bad:#f87171;--e0:#94a3b8;--e1:#2dd4bf;--e2:#a5b4fc;--e3:#fbbf24;--e4:#f0abfc;--e5:#9aa7b3;--OIK:#4fd1bf;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:20}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+header{padding:28px 0 12px}
+h1{font:600 clamp(1.6rem,5vw,2.2rem)/1.15 Georgia,"Iowan Old Style",serif;margin:0 0 8px}
+header p{margin:0;color:var(--mut);max-width:62ch}
+header q{display:block;margin-top:10px;font:italic 1.05rem Georgia,serif;color:var(--ink)}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+#bar b{font-family:ui-monospace,Menlo,monospace;font-size:.95rem}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.85rem;font-weight:600;border:1.5px solid currentColor}
+.s-DRAFT{color:var(--bad)}.s-PENDING{color:var(--warn)}.s-IT{color:var(--acc)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--acc);font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+h2{font:600 1.25rem Georgia,serif;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:.93rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:2px}
+small{display:block;color:var(--mut);font-size:.82rem;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.f{border-left:5px solid var(--c,var(--line));padding-left:12px;margin:0 0 16px}
+.f.E0{--c:var(--e0)}.f.E1{--c:var(--e1)}.f.E2{--c:var(--e2)}.f.E3{--c:var(--e3)}.f.E4{--c:var(--e4)}.f.OIK{--c:var(--OIK)}
+.f.E5{border-left:5px dashed var(--e5)}
+.f.E5 textarea{border-style:dashed}
+.b{display:inline-block;min-width:2.4em;text-align:center;margin-right:8px;padding:0 6px;border-radius:4px;font:700 .75rem/1.6 ui-monospace,Menlo,monospace;color:var(--acc-ink);background:var(--c,var(--e5))}
+.f.OIK .b{background:var(--OIK)}
+.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:6px 0}
+.ck input{width:auto;margin-top:5px}
+.hash{font:.8rem ui-monospace,Menlo,monospace;color:var(--mut);word-break:break-all;margin-top:6px}
+.gl{list-style:none;padding:0;margin:0 0 12px}
+.gl li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
+.gl .m{flex:none;width:1.4em;text-align:center;font-weight:700}
+.gl .ok{color:var(--acc)}.gl .no{color:var(--mut)}
+.gl label{font-weight:400;margin:0;cursor:pointer}
+.note{border-left:4px solid var(--warn);background:var(--bg);padding:8px 12px;font-size:.88rem;margin:10px 0;border-radius:0 6px 6px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button.p,button.s{font:inherit;font-weight:600;border-radius:6px;padding:9px 16px;cursor:pointer;border:1.5px solid var(--acc)}
+button.p{background:var(--acc);color:var(--acc-ink)}
+button.s{background:none;color:var(--acc)}
+#msg{min-height:1.4em;font-size:.9rem;color:var(--acc);margin-top:8px}
+#msg.err{color:var(--bad)}
+.rec{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.rec span.t{flex:1 1 220px}
+.rec button{font:inherit;font-size:.85rem;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.sent{background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:10px 12px;font-size:.92rem;margin-top:10px}
+#out{font:.82rem/1.45 ui-monospace,Menlo,monospace;min-height:220px}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>MANUSAKSI-AI v1.2<br>Meja kerja provenance</h1>
+<p>Catat peristiwa interaksi manusia dan AI, pisahkan bukti dari tafsir, lalu biarkan Human Principal yang memutuskan apakah peristiwa itu boleh diberi penanda (it happened).</p>
+<q>AI may generate language; Human authenticates experience.</q>
+</header>
+<div id="bar"><span>Catatan aktif <b id="bid">–</b></span><span id="bst" class="chip s-DRAFT">Draf</span></div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="event">Peristiwa</button>
+<button role="tab" aria-selected="false" data-t="term">Kamus</button>
+<button role="tab" aria-selected="false" data-t="rec">Arsip &amp; ekspor</button>
+</div>
+<div id="v-event"></div>
+<div id="v-term" class="hide"></div>
+<div id="v-rec" class="hide"></div>
+<p id="msg" role="status"></p>
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},INS='INSUFFICIENT HUMAN EVIDENCE';
+var LAY=[['human_action','Tindakan manusia','E1','Apa yang Anda lakukan atau tanyakan, sejauh terlihat di jejak.'],['ai_action','Respons AI','E1','Apa yang AI jawab atau lakukan, sejauh terlihat di jejak.'],['human_reaction','Reaksi manusia','E1','Reaksi Anda yang terlihat atau tercatat.'],['observable','Peristiwa teramati','E1','Hanya yang bisa ditunjuk di jejak. Tanpa tafsir.'],['human_interp','Tafsir manusia','E2','Makna yang Anda tetapkan sendiri.'],['ai_interp','Tafsir AI','E5','Tempel tafsir AI di sini. Ia tidak otomatis menjadi fakta (aturan non-konflasi).'],['hypothesis','Hipotesis','E3','Penjelasan yang masih belum pasti.'],['narrative','Narasi','E4','Versi yang disusun untuk dikomunikasikan.']];
+var OIK=[['before','Sebelum','Keadaan, niat, atau pertanyaan Anda sebelum peristiwa.'],['reflection','Refleksi','Apa yang Anda sadari sesudahnya.'],['change','Perubahan','Apa yang berubah: konsep, perasaan, perilaku, atau cara kerja.'],['significance','Makna bagi Anda','Mengapa peristiwa ini penting bagi Anda.']];
+var CLS=['Istilah yang sudah ada','Istilah lama dalam konteks baru','Neologisme','Koinasi lokal','Istilah baru terverifikasi eksternal'];
+var store={events:[],terms:[]},E={},T={},load=false;
+try{var raw=localStorage.getItem('msk12');if(raw)store=JSON.parse(raw)}catch(e){}
+function persist(){try{localStorage.setItem('msk12',JSON.stringify(store))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function say(t,err){var m=$('#msg');m.textContent=t;m.className=err?'err':''}
+function nextId(){var n=1;store.events.forEach(function(e){var m=/E(\d+)$/.exec(e.id||'');if(m)n=Math.max(n,+m[1])});return 'MSK-E'+String(n+1).padStart(3,'0')}
+function today(){return new Date().toISOString().slice(0,10)}
+function blank(){E={id:nextId(),date:today(),platform:'',model:'',principal:'',trace:'',srcref:'',access:'Privat / diredaksi',hash:'',notes:'',terms:''}}
+function eff(k){return E['ins_'+k]?INS:(E[k]||'').trim()}
+function fld(k,l,lv,h,r){return '<div class="f '+lv+'"><label for="k-'+k+'"><span class="b">'+lv+'</span>'+l+'</label><small>'+h+'</small><textarea id="k-'+k+'" data-k="'+k+'" rows="'+(r||3)+'"></textarea></div>'}
+function oik(a){var k=a[0];return '<div class="f OIK"><label for="k-'+k+'"><span class="b">Saya</span>'+a[1]+'</label><small>'+a[2]+'</small><textarea id="k-'+k+'" data-k="'+k+'" rows="2"></textarea><label class="ck"><input type="checkbox" data-c="ins_'+k+'">Tandai ' + INS + ' (jangan diisi dengan dugaan)</label></div>'}
+function buildEvent(){
+$('#v-event').innerHTML=
+'<section><h2>Identitas peristiwa</h2><p class="lead">EVENT_ID MSK-E001 sudah dipakai di paper. Alat ini melanjutkan nomornya.</p><div class="grid">'+
+'<div><label for="k-id">EVENT_ID</label><input id="k-id" data-k="id"></div>'+
+'<div><label for="k-date">Tanggal interaksi</label><input id="k-date" type="date" data-k="date"></div>'+
+'<div><label for="k-platform">Platform</label><input id="k-platform" data-k="platform" placeholder="mis. ChatGPT, Claude"></div>'+
+'<div><label for="k-model">Versi model (jika diketahui)</label><input id="k-model" data-k="model"></div>'+
+'<div><label for="k-principal">Human Principal</label><input id="k-principal" data-k="principal" placeholder="Nama yang mengalami"></div></div></section>'+
+'<section><h2>Jejak mentah</h2><p class="lead">Transkrip, tangkapan layar yang diketik ulang, atau artefak lain. Alat ini menghitung sidik SHA-256 agar jejak bisa dicek kembali tanpa harus dipublikasikan.</p>'+
+'<div class="f E0"><label for="k-trace"><span class="b">E0</span>Teks jejak</label><small>Disimpan di peramban ini saja. Ekspor tidak menyertakannya kecuali Anda memilih.</small><textarea id="k-trace" data-k="trace" rows="5"></textarea><div class="hash" id="hash"></div></div>'+
+'<div class="grid"><div><label for="k-srcref">Rujukan sumber (boleh diredaksi)</label><input id="k-srcref" data-k="srcref"></div><div><label for="k-access">Akses publik</label><select id="k-access" data-k="access"><option>Privat / diredaksi</option><option>Sebagian publik</option><option>Publik</option></select></div></div></section>'+
+'<section><h2>Pisahkan lapisan bukti</h2><p class="lead">Satu lapisan, satu kotak. Garis putus-putus berarti belum diautentikasi manusia.</p>'+LAY.map(function(a){return fld(a[0],a[1],a[2],a[3])}).join('')+'</section>'+
+'<section><h2>Hanya saya yang tahu</h2><p class="lead">AI tidak boleh menebak bagian ini. Isi sendiri, atau tandai bukti belum cukup.</p>'+OIK.map(oik).join('')+
+'<div class="f"><label for="k-terms">Istilah yang muncul (TERMS_GENERATED)</label><input id="k-terms" data-k="terms"></div><div class="f"><label for="k-notes">Catatan riset</label><textarea id="k-notes" data-k="notes" rows="2"></textarea></div></section>'+
+'<section><h2>Gerbang autentikasi manusia</h2><p class="lead">Penanda (it happened) hanya muncul jika semua syarat terpenuhi.</p><ul class="gl" id="gl"></ul>'+
+'<div class="f"><label class="ck"><input type="checkbox" data-c="q7"><span>Saya, Human Principal, menyatakan: <b>“Yes. This happened.”</b></span></label><label for="k-sign">Ketik nama Anda persis seperti di kolom Human Principal</label><input id="k-sign" data-k="sign"></div>'+
+'<div class="note">Alat ini tidak dapat memastikan siapa yang mengeklik kotak validasi. Kotak itu hanya boleh diisi Human Principal, bukan AI atau asisten penulis. Validasi manusia juga bukan verifikasi eksternal untuk klaim yang bisa dicek pihak lain.</div>'+
+'<div class="btns"><button class="p" id="save">Simpan catatan</button><button class="s" id="new">Peristiwa baru</button></div></section>';
+}
+function checks(){
+var oikOk=OIK.every(function(a){return E['ins_'+a[0]]||(E[a[0]]||'').trim()});
+var name=(E.principal||'').trim();
+var v=!!E.q7&&name&&(E.sign||'').trim()===name;
+var a=[!!((E.trace||'').trim()||(E.srcref||'').trim()),!!name,!!(E.observable||'').trim(),oikOk];
+return [
+['Interaksi benar-benar terjadi',!!E.q1,'q1'],
+['Ada jejak yang dapat diidentifikasi',a[0]],
+['Pengalami interaksi tercatat',a[1]],
+['Peristiwa teramati sudah ditulis terpisah dari tafsir',a[2]],
+['Tafsir manusia dan tafsir AI sudah dipisahkan dari fakta',!!E.q5,'q5'],
+['Hipotesis sudah dipisahkan dari fakta',!!E.q6,'q6'],
+['Bagian “hanya saya yang tahu” terisi atau ditandai bukti belum cukup',a[3]],
+['Human Principal memvalidasi dan menandatangani dengan nama',v]
+].map(function(r,i){r.auto=[1,2,3,6].indexOf(i)>-1;return r});
+}
+function status(){var c=checks(),core=c.filter(function(r){return r.auto}).every(function(r){return r[1]});
+if(!core)return 'DRAFT';return c.every(function(r){return r[1]})?'IT':'PENDING'}
+var SL={DRAFT:'Draf · bukti belum cukup',PENDING:'Menunggu validasi manusia',IT:'(it happened)'};
+function updGate(){
+var c=checks();
+$('#gl').innerHTML=c.map(function(r,i){var m=r[2]?'<input type="checkbox" id="g'+i+'" data-c="'+r[2]+'"'+(r[1]?' checked':'')+'>':'<span class="m '+(r[1]?'ok':'no')+'">'+(r[1]?'✓':'○')+'</span>';
+return '<li>'+(r[2]?'':m)+(r[2]?'<span class="m">'+m+'</span><label for="g'+i+'">'+r[0]+'</label>':'<span>'+r[0]+(r.auto?' <small style="display:inline">(otomatis)</small>':'')+'</span>')+'</li>'}).join('');
+var s=status();var el=$('#bst');el.className='chip s-'+s;el.textContent=SL[s];$('#bid').textContent=E.id||'–';
+}
+function hashNow(){var t=(E.trace||'');var h=$('#hash');
+if(!t.trim()){E.hash='';h.textContent='';return}
+if(!(window.crypto&&crypto.subtle)){h.textContent='SHA-256 tidak tersedia di peramban ini.';return}
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){E.hash=Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('');h.textContent='SHA-256 · '+E.hash+' · '+t.length+' karakter'})}
+function fill(){document.querySelectorAll('#v-event [data-k]').forEach(function(el){el.value=E[el.dataset.k]||''});
+document.querySelectorAll('#v-event [data-c]').forEach(function(el){el.checked=!!E[el.dataset.c]});
+OIK.forEach(function(a){$('#k-'+a[0]).disabled=!!E['ins_'+a[0]]});hashNow();updGate()}
+var timer;
+$('#v-event').addEventListener('input',function(ev){var el=ev.target;
+if(el.dataset.k){E[el.dataset.k]=el.value;if(el.dataset.k==='trace'){clearTimeout(timer);timer=setTimeout(function(){hashNow();updGate()},300)}}
+if(el.dataset.c){E[el.dataset.c]=el.checked;if(el.dataset.c.indexOf('ins_')===0)$('#k-'+el.dataset.c.slice(4)).disabled=el.checked}
+updGate()});
+$('#v-event').addEventListener('change',function(ev){if(ev.target.dataset.c){E[ev.target.dataset.c]=ev.target.checked;updGate()}});
+$('#v-event').addEventListener('click',function(ev){
+if(ev.target.id==='save'){if(!(E.id||'').trim()){say('Isi EVENT_ID dulu.',1);return}
+var rec=JSON.parse(JSON.stringify(E));rec.status=status();rec.saved=new Date().toISOString();
+var i=store.events.findIndex(function(x){return x.id===rec.id});if(i>-1)store.events[i]=rec;else store.events.push(rec);
+persist();say('Catatan '+rec.id+' tersimpan di peramban ini dengan status: '+SL[rec.status]+'.');buildRec()}
+if(ev.target.id==='new'){blank();fill();say('Catatan baru dibuka.')}});
+// Kamus
+var TF=[['term','TERM','input'],['date','Tanggal muncul (DATE OF EMERGENCE)','date'],['formation','Pembentukan kata (WORD FORMATION)','input'],['definition','Definisi awal (INITIAL DEFINITION)','area'],['origin','Peristiwa asal (ORIGIN EVENT)','area'],['trace','Jejak sumber (SOURCE TRACE)','input'],['use','Pemakaian selanjutnya (SUBSEQUENT USE)','area'],['evolution','Perubahan makna (EVOLUTION OF MEANING)','area']];
+function buildTerm(){
+$('#v-term').innerHTML='<section><h2>Entri Kamus Manusaksi-AI</h2><p class="lead">Satu entri mencatat istilah beserta asal-usulnya. Klaim kebaruan mutlak tidak diizinkan tanpa verifikasi eksternal.</p>'+
+TF.map(function(f){var k=f[0];return '<div class="f"><label for="t-'+k+'">'+f[1]+'</label>'+(f[2]==='area'?'<textarea id="t-'+k+'" data-t="'+k+'" rows="2"></textarea>':'<input id="t-'+k+'" data-t="'+k+'"'+(f[2]==='date'?' type="date"':'')+'>')+'</div>'}).join('')+
+'<div class="f"><label for="t-cls">Klasifikasi leksikal</label><select id="t-cls" data-t="cls">'+CLS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></div>'+
+'<div class="f hide" id="t-evw"><label for="t-ext">Bukti verifikasi eksternal</label><small>Wajib untuk klasifikasi “terverifikasi eksternal”: kamus, korpus, atau penelusuran arsip yang dipakai.</small><textarea id="t-ext" data-t="ext" rows="2"></textarea></div>'+
+'<div class="f"><label for="t-val">Validasi manusia (HUMAN VALIDATION)</label><select id="t-val" data-t="val"><option value="PENDING">Menunggu validasi Human Principal</option><option value="CONFIRMED">Dikonfirmasi Human Principal</option></select></div>'+
+'<div class="sent" id="sent"></div><div class="btns"><button class="p" id="tsave">Simpan entri</button><button class="s" id="tex">Muat contoh: Orchestrateship</button><button class="s" id="tnew">Entri baru</button></div></section>'}
+function tblank(){T={date:today(),cls:CLS[3],val:'PENDING'}}
+function tfill(){document.querySelectorAll('#v-term [data-t]').forEach(function(el){el.value=T[el.dataset.t]||''});tupd()}
+function tupd(){$('#t-evw').className='f'+(T.cls===CLS[4]?'':' hide');
+var s=$('#sent');if(!(T.term||'').trim()){s.textContent='Isi TERM untuk melihat kalimat sitasi.';return}
+if(T.val!=='CONFIRMED'){s.textContent='Kalimat sitasi baru tersedia setelah Human Principal mengonfirmasi validasi.';return}
+s.innerHTML='“The term '+esc(T.term)+' is documented here as an emergent neologistic formulation arising from a Human–AI interaction on '+esc(T.date||'[date]')+'.”'}
+$('#v-term').addEventListener('input',function(ev){var k=ev.target.dataset.t;if(k){T[k]=ev.target.value;tupd()}});
+$('#v-term').addEventListener('click',function(ev){var id=ev.target.id;
+if(id==='tnew'){tblank();tfill()}
+if(id==='tex'){T={term:'Orchestrateship',date:'2026-12-20',formation:'orchestrate + -ship, dirancang sebagai pasangan sejajar leadership',definition:'[Draf AI, E5 · menunggu rumusan Human Principal] Seni memimpin individu yang sudah siap dan selesai dengan dramanya sendiri, dengan fokus pada harmoni, koherensi, dan makna bersama.',origin:'Dialog konseptual visualisasi The Blaarr! Transformation, transisi Kuadran 3 ke Kuadran 4.',trace:'',use:'',evolution:'',cls:CLS[3],ext:'',val:'PENDING'};tfill();say('Contoh dimuat sebagai draf. Definisi dan jejak sumber masih harus diisi Human Principal.')}
+if(id==='tsave'){if(!(T.term||'').trim()){say('Isi TERM dulu.',1);return}
+if(T.cls===CLS[4]&&!(T.ext||'').trim()){say('Klasifikasi “terverifikasi eksternal” memerlukan bukti verifikasi.',1);return}
+var rec=JSON.parse(JSON.stringify(T));rec.saved=new Date().toISOString();var i=store.terms.findIndex(function(x){return x.term===rec.term});
+if(i>-1)store.terms[i]=rec;else store.terms.push(rec);persist();say('Entri “'+rec.term+'” tersimpan.');buildRec()}});
+// Arsip
+function buildRec(){
+var h='<section><h2>Arsip di peramban ini</h2><p class="lead">Tersimpan lokal. Ekspor secara berkala agar tidak hilang saat data peramban dibersihkan.</p><h3 style="font-size:1rem;margin:12px 0 0">Peristiwa ('+store.events.length+')</h3>';
+h+=store.events.length?store.events.map(function(e,i){return '<div class="rec"><span class="t"><b>'+esc(e.id)+'</b> · '+esc(e.date)+' · <span class="chip s-'+e.status+'">'+SL[e.status]+'</span></span><span><button data-o="e'+i+'">Buka</button> <button data-d="e'+i+'">Hapus</button></span></div>'}).join(''):'<p class="lead">Belum ada.</p>';
+h+='<h3 style="font-size:1rem;margin:16px 0 0">Entri kamus ('+store.terms.length+')</h3>';
+h+=store.terms.length?store.terms.map(function(e,i){return '<div class="rec"><span class="t"><b>'+esc(e.term)+'</b> · '+esc(e.cls)+' · '+(e.val==='CONFIRMED'?'dikonfirmasi':'menunggu validasi')+'</span><span><button data-o="t'+i+'">Buka</button> <button data-d="t'+i+'">Hapus</button></span></div>'}).join(''):'<p class="lead">Belum ada.</p>';
+h+='</section><section><h2>Ekspor</h2><p class="lead">Salin hasilnya ke berkas Anda. Tombol unduh tidak dipakai karena halaman ini berjalan di dalam bingkai.</p><div class="grid"><div><label for="fmt">Format</label><select id="fmt"><option value="json">JSON (skema paper)</option><option value="csv">CSV (peristiwa)</option><option value="txt">Teks seperti MSK-E001</option></select></div></div>'+
+'<label class="ck"><input type="checkbox" id="rawx">Sertakan teks jejak mentah (default tidak, demi privasi)</label><div class="btns"><button class="p" id="mk">Buat ekspor</button><button class="s" id="cp">Salin</button></div><textarea id="out" readonly aria-label="Hasil ekspor"></textarea></section>';
+$('#v-rec').innerHTML=h}
+function mapEv(e,raw){var x=function(k){return e['ins_'+k]?INS:(e[k]||'')};
+var o={EVENT_ID:e.id,DATE:e.date,PLATFORM:e.platform,MODEL_VERSION:e.model,HUMAN_PRINCIPAL:e.principal,HUMAN_ACTION:x('human_action'),AI_ACTION:x('ai_action'),HUMAN_REACTION:x('human_reaction'),OBSERVABLE_EVENT:x('observable'),HUMAN_INTERPRETATION:x('human_interp'),AI_INTERPRETATION:x('ai_interp'),HYPOTHESIS:x('hypothesis'),NARRATIVE:x('narrative'),BEFORE:x('before'),REFLECTION:x('reflection'),WHAT_CHANGED:x('change'),HUMAN_SIGNIFICANCE:x('significance'),SOURCE_TRACE:{reference:e.srcref,sha256:e.hash,access:e.access},HUMAN_VALIDATION:e.status==='IT'?'Confirmed':'Pending',IT_HAPPENED:e.status==='IT'?'(it happened)':'',TERMS_GENERATED:e.terms,NOTES:e.notes,EVIDENCE_LEVELS:{human_action:'E1',ai_action:'E1',human_reaction:'E1',observable:'E1',human_interpretation:'E2',hypothesis:'E3',narrative:'E4',ai_interpretation:'E5'}};
+if(raw)o.SOURCE_TRACE.raw_text=e.trace;return o}
+function csvq(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+function exportNow(){var f=$('#fmt').value,raw=$('#rawx').checked,ev=store.events.map(function(e){return mapEv(e,raw)});
+if(f==='json')return JSON.stringify({schema:'MANUSAKSI-AI v1.2',exported:new Date().toISOString(),events:ev,lexicon:store.terms.map(function(t){return{TERM:t.term,DATE_OF_EMERGENCE:t.date,WORD_FORMATION:t.formation,INITIAL_DEFINITION:t.definition,ORIGIN_EVENT:t.origin,SOURCE_TRACE:t.trace,HUMAN_VALIDATION:t.val==='CONFIRMED'?'Confirmed':'Pending',SUBSEQUENT_USE:t.use,EVOLUTION_OF_MEANING:t.evolution,VERIFICATION_STATUS:t.cls,EXTERNAL_VERIFICATION:t.ext||''}})},null,2);
+var cols=['EVENT_ID','DATE','PLATFORM','HUMAN_ACTION','AI_ACTION','HUMAN_REACTION','OBSERVABLE_EVENT','HUMAN_INTERPRETATION','AI_INTERPRETATION','HYPOTHESIS','WHAT_CHANGED','HUMAN_SIGNIFICANCE','HUMAN_VALIDATION','IT_HAPPENED','TERMS_GENERATED','NOTES'];
+if(f==='csv')return [cols.join(',')].concat(ev.map(function(o){return cols.map(function(c){return csvq(o[c])}).join(',')})).join('\n');
+return ev.map(function(o){return ['Provenance Record '+o.EVENT_ID,'Event: '+(o.OBSERVABLE_EVENT||'-'),'Date: '+o.DATE,'Human Principal / Witness: '+o.HUMAN_PRINCIPAL,'Platform: '+o.PLATFORM,'Source: '+(o.SOURCE_TRACE.reference||'-'),'SHA-256: '+(o.SOURCE_TRACE.sha256||'-'),'Human Validation: '+o.HUMAN_VALIDATION,'Public Source Accessibility: '+o.SOURCE_TRACE.access,'Marker: '+(o.IT_HAPPENED||'not applied')].join('\n')}).join('\n\n— — —\n\n')}
+$('#v-rec').addEventListener('click',function(ev){var t=ev.target,d=t.dataset;
+if(t.id==='mk'){$('#out').value=store.events.length||store.terms.length?exportNow():'Belum ada catatan untuk diekspor.'}
+if(t.id==='cp'){var o=$('#out');o.select();var ok=false;try{ok=navigator.clipboard?(navigator.clipboard.writeText(o.value),true):document.execCommand('copy')}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}say(ok?'Tersalin.':'Teks sudah terpilih. Salin dengan Ctrl+C atau tekan lama.',!ok)}
+if(d.o){var k=d.o[0],i=+d.o.slice(1);if(k==='e'){E=JSON.parse(JSON.stringify(store.events[i]));fill();tab('event')}else{T=JSON.parse(JSON.stringify(store.terms[i]));tfill();tab('term')}}
+if(d.d){if(t.dataset.arm!=='1'){t.dataset.arm='1';t.textContent='Yakin?';return}var k2=d.d[0],j=+d.d.slice(1);(k2==='e'?store.events:store.terms).splice(j,1);persist();buildRec();say('Dihapus.')}});
+function tab(n){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===n)});['event','term','rec'].forEach(function(x){$('#v-'+x).className=x===n?'':'hide'});window.scrollTo(0,0)}
+document.querySelector('.tabs').addEventListener('click',function(e){if(e.target.dataset.t)tab(e.target.dataset.t)});
+blank();buildEvent();fill();tblank();buildTerm();tfill();buildRec();
+})();
+</script>
+</body>
+</html>
